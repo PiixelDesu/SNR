@@ -398,9 +398,9 @@
       "name": "Power S/D Daredevil Roamer",
       "specialization": "Daredevil",
       "description": "Power S/D Daredevil Roamer is a Guild Wars 2 WvW build for Thief.",
-      "gw2skills": "https://gw2skills.net/editor/?PawAwiVlNw2YcsOWJmWXnNVA-DWJYiRHfp0WB0XCkZI0bEY7NhAIOyGxe4SOL6PXBA-w",
+      "gw2skills": "https://gw2skills.net/editor/?PawAwiVlNw2YcsOWJmWXnNVA-DWRYBRDIGR8lSbFQfJQmhQvRgt3ECg4IbE7hL5so/cFA-w",
       "status": "approved",
-      "updated": "2026-10-22",
+      "updated": "2026-12-02",
       "notes": ""
     },
     "roaming:celestial-ventari-conduit": {
@@ -716,5 +716,23 @@
       "notes": "Since a certain someone doesnt have all expacs... ONCE YOU HAVE JANTHIR WILDS USE: Relic of the Living City -> Until then use Relic of the Thief."
     }
   },
-  "history": {}
+  "history": {
+    "roaming:power-s/d-daredevil-roamer": [
+      {
+        "date": "2026-12-02",
+        "changes": [
+          {
+            "field": "GW2Skills link",
+            "before": "https://gw2skills.net/editor/?PawAwiVlNw2YcsOWJmWXnNVA-DWJYiRHfp0WB0XCkZI0bEY7NhAIOyGxe4SOL6PXBA-w",
+            "after": "https://gw2skills.net/editor/?PawAwiVlNw2YcsOWJmWXnNVA-DWRYBRDIGR8lSbFQfJQmhQvRgt3ECg4IbE7hL5so/cFA-w"
+          },
+          {
+            "field": "Last updated date",
+            "before": "2026-10-22",
+            "after": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  }
 }

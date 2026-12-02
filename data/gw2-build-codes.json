@@ -10510,7 +10510,7 @@
   },
   "power-s/d-daredevil-roamer": {
     "chat_code": "[&DQU2KywnByoKAQAAWAAAAIkAAAAZAQAA7hIAAAAAAAAAAAAAAAAAAAAAAAA=]",
-    "source": "https://gw2skills.net/editor/?PawAwiVlNw2YcsOWJmWXnNVA-DWJYiRHfp0WB0XCkZI0bEY7NhAIOyGxe4SOL6PXBA-w",
+    "source": "https://gw2skills.net/editor/?PawAwiVlNw2YcsOWJmWXnNVA-DWRYBRDIGR8lSbFQfJQmhQvRgt3ECg4IbE7hL5so/cFA-w",
     "equipment": {
       "armor": [
         {
@@ -10625,7 +10625,7 @@
       "weapons": [
         {
           "slot": "Weapon set 1 · Main hand",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "sigils": [
             {
               "name": "Superior Sigil of Air",
@@ -10652,7 +10652,7 @@
         },
         {
           "slot": "Weapon set 1 · Off hand",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "sigils": [
             {
               "name": "Superior Sigil of Blood",
