@@ -1049,13 +1049,13 @@
     }
   },
   "power-necro": {
-    "chat_code": "[&DQg1Pic6MicoDwAAdgEAAIEAAABzAQAAkgAAAAAAAAAAAAAAAAAAAAAAAAA=]",
-    "source": "https://en.gw2skills.net/editor/?PSABc2tzlRwwYHMEGJO8L6rTA-DSRYiRPjO4DpORQmShcWA26sQACo3i+nRAA-e",
+    "chat_code": "[&DQg1Pic6MicoDwAAdgEAAHMBAACBAAAAkgAAAAAAAAAAAAAAAAAAAAAAAAA=]",
+    "source": "https://gw2skills.net/editor/?PSABc2tzlRwwYIsDGJO8L6rTA-DWRYBRP530cogYPlmEG1JCyUCkzCyW3CCQA7h3C9nRAA-w",
     "equipment": {
       "armor": [
         {
           "slot": "Head",
-          "stat": "Marauder",
+          "stat": "Dragon",
           "rune": {
             "name": "Superior Rune of the Scholar",
             "id": 24836,
@@ -1073,7 +1073,7 @@
         },
         {
           "slot": "Shoulders",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "rune": {
             "name": "Superior Rune of the Scholar",
             "id": 24836,
@@ -1091,7 +1091,7 @@
         },
         {
           "slot": "Chest",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "rune": {
             "name": "Superior Rune of the Scholar",
             "id": 24836,
@@ -1109,7 +1109,7 @@
         },
         {
           "slot": "Hands",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "rune": {
             "name": "Superior Rune of the Scholar",
             "id": 24836,
@@ -1127,7 +1127,7 @@
         },
         {
           "slot": "Legs",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "rune": {
             "name": "Superior Rune of the Scholar",
             "id": 24836,
@@ -1145,7 +1145,7 @@
         },
         {
           "slot": "Feet",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "rune": {
             "name": "Superior Rune of the Scholar",
             "id": 24836,
@@ -1165,7 +1165,7 @@
       "weapons": [
         {
           "slot": "Weapon set 1 · Main hand",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "sigils": [
             {
               "name": "Superior Sigil of Nullification",
@@ -1174,11 +1174,25 @@
               "type": "UpgradeComponent"
             }
           ],
+          "infusions": [
+            {
+              "name": "Mighty WvW Infusion",
+              "id": 43254,
+              "icon": "assets/gw2/items/43254.png",
+              "type": "UpgradeComponent"
+            },
+            {
+              "name": "Mighty WvW Infusion",
+              "id": 43254,
+              "icon": "assets/gw2/items/43254.png",
+              "type": "UpgradeComponent"
+            }
+          ],
           "weaponType": "Axe"
         },
         {
           "slot": "Weapon set 1 · Off hand",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "sigils": [
             {
               "name": "Superior Sigil of Energy",
@@ -1187,11 +1201,19 @@
               "type": "UpgradeComponent"
             }
           ],
+          "infusions": [
+            {
+              "name": "Mighty WvW Infusion",
+              "id": 43254,
+              "icon": "assets/gw2/items/43254.png",
+              "type": "UpgradeComponent"
+            }
+          ],
           "weaponType": "Focus"
         },
         {
           "slot": "Weapon set 2 · Main hand",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "sigils": [
             {
               "name": "Superior Sigil of Fire",
@@ -1200,30 +1222,76 @@
               "type": "UpgradeComponent"
             }
           ],
+          "infusions": [
+            {
+              "name": "Mighty WvW Infusion",
+              "id": 43254,
+              "icon": "assets/gw2/items/43254.png",
+              "type": "UpgradeComponent"
+            },
+            {
+              "name": "Mighty WvW Infusion",
+              "id": 43254,
+              "icon": "assets/gw2/items/43254.png",
+              "type": "UpgradeComponent"
+            }
+          ],
           "weaponType": "Scepter"
         },
         {
           "slot": "Weapon set 2 · Off hand",
-          "stat": "Marauder",
+          "stat": "Berserker",
           "sigils": [
             {
-              "name": "Superior Sigil of Energy",
-              "id": 24607,
-              "icon": "assets/gw2/items/24607.png",
+              "name": "Superior Sigil of Bloodlust",
+              "id": 24575,
+              "icon": "assets/gw2/items/24575.png",
+              "type": "UpgradeComponent"
+            }
+          ],
+          "infusions": [
+            {
+              "name": "Mighty WvW Infusion",
+              "id": 43254,
+              "icon": "assets/gw2/items/43254.png",
               "type": "UpgradeComponent"
             }
           ],
           "weaponType": "Sword"
+        },
+        {
+          "slot": "Aquatic 1",
+          "sigils": [
+            {
+              "name": "Superior Sigil of Bloodlust",
+              "id": 24575,
+              "icon": "assets/gw2/items/24575.png",
+              "type": "UpgradeComponent"
+            }
+          ],
+          "weaponType": "Spear"
+        },
+        {
+          "slot": "Aquatic 2",
+          "sigils": [
+            {
+              "name": "Superior Sigil of Nullification",
+              "id": 24572,
+              "icon": "assets/gw2/items/24572.png",
+              "type": "UpgradeComponent"
+            }
+          ],
+          "weaponType": "Trident"
         }
       ],
       "trinkets": [
         {
           "slot": "Amulet",
-          "stat": "Demolisher"
+          "stat": "Berserker"
         },
         {
           "slot": "Ring 1",
-          "stat": "Demolisher",
+          "stat": "Berserker",
           "infusions": [
             {
               "name": "Mighty WvW Infusion",
@@ -1247,7 +1315,7 @@
         },
         {
           "slot": "Ring 2",
-          "stat": "Demolisher",
+          "stat": "Dragon",
           "infusions": [
             {
               "name": "Mighty WvW Infusion",
@@ -1271,7 +1339,7 @@
         },
         {
           "slot": "Accessory 1",
-          "stat": "Demolisher",
+          "stat": "Dragon",
           "infusions": [
             {
               "name": "Mighty WvW Infusion",
@@ -1283,7 +1351,7 @@
         },
         {
           "slot": "Accessory 2",
-          "stat": "Demolisher",
+          "stat": "Berserker",
           "infusions": [
             {
               "name": "Mighty WvW Infusion",
@@ -1295,7 +1363,7 @@
         },
         {
           "slot": "Back",
-          "stat": "Demolisher",
+          "stat": "Dragon",
           "infusions": [
             {
               "name": "Mighty WvW Infusion",
@@ -1313,9 +1381,9 @@
         }
       ],
       "food": {
-        "name": "Peppercorn-Crusted Sous-Vide Steak",
-        "id": 91734,
-        "icon": "assets/gw2/items/91734.png",
+        "name": "Spherified Peppercorn-Spiced Oyster Soup",
+        "id": 91713,
+        "icon": "assets/gw2/items/91713.png",
         "type": "Consumable"
       },
       "utility": {
@@ -1325,9 +1393,9 @@
         "type": "Consumable"
       },
       "relic": {
-        "name": "Relic of the Thief",
-        "id": 101580,
-        "icon": "assets/gw2/items/101580.png",
+        "name": "Relic of Fireworks",
+        "id": 100262,
+        "icon": "assets/gw2/items/100262.png",
         "type": "Relic"
       }
     }
