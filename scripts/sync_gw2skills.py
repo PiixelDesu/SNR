@@ -494,7 +494,113 @@ def specialization_mechanics_from(preload, db, specialization=""):
     limit=1 if spec=='evoker' else 3
     return {'type':'familiar' if spec=='evoker' else 'morphs','selections':picked[:limit]}
 
+CHANGELOG=ROOT/'data'/'build-changelogs.json'
+BUILD_SOURCES=[BUILDS,ROAMING,GUILDIES]
+
+FIELD_LABELS={
+    'name':'Build name','specialization':'Specialization','profession':'Profession',
+    'category':'Build category','description':'Description','notes':'Piixels notes of advice',
+    'gw2skills':'GW2Skills link','status':'Status','updated':'Last updated date',
+    'weapons':'Weapons','damage':'Damage tags','range':'Range tags','supportRole':'Support role',
+    'squadRoles':'Squad roles'
+}
+
+def compact_value(value):
+    if value is None: return '—'
+    if isinstance(value,bool): return 'Yes' if value else 'No'
+    if isinstance(value,(dict,list)):
+        return json.dumps(value,ensure_ascii=False,sort_keys=True)
+    text=str(value).strip()
+    return text if text else '—'
+
+def flatten_build(value,prefix=''):
+    """Flatten build data into stable paths so nested equipment/traits changes are visible."""
+    out={}
+    if isinstance(value,dict):
+        for key in sorted(value):
+            path=f'{prefix}.{key}' if prefix else str(key)
+            out.update(flatten_build(value[key],path))
+    elif isinstance(value,list):
+        if not value:
+            out[prefix]='[]'
+        else:
+            for index,item in enumerate(value):
+                out.update(flatten_build(item,f'{prefix}[{index}]'))
+    else:
+        out[prefix]=value
+    return out
+
+def display_field(path):
+    top=path.split('.',1)[0].split('[',1)[0]
+    label=FIELD_LABELS.get(top,top.replace('_',' ').replace('-',' ').capitalize())
+    suffix=path[len(top):].strip('.')
+    return f'{label} · {suffix}' if suffix else label
+
+def update_build_changelogs():
+    """Compare current source builds with the last saved snapshot and append dated diffs."""
+    current={}
+    source_rows={}
+    for path in BUILD_SOURCES:
+        if not path.exists(): continue
+        rows=json.loads(path.read_text(encoding='utf-8'))
+        source_rows[path]=rows
+        for build in rows:
+            bid=build.get('id')
+            if bid: current[f'{"zerg" if path == BUILDS else path.stem}:{bid}']=build
+
+    try:
+        state=json.loads(CHANGELOG.read_text(encoding='utf-8'))
+        if not isinstance(state,dict): state={}
+    except (OSError,ValueError):
+        state={}
+    snapshots=state.get('snapshots') if isinstance(state.get('snapshots'),dict) else {}
+    history=state.get('history') if isinstance(state.get('history'),dict) else {}
+    today=time.strftime('%Y-%m-%d',time.gmtime())
+    changed=0
+
+    # Existing builds in the project become the initial baseline; new builds do too.
+    # This avoids generating a noisy first-run log for every field in a build.
+    for bid,build in current.items():
+        previous=snapshots.get(bid)
+        if not isinstance(previous,dict):
+            build['updated']=today
+            snapshots[bid]=build
+            continue
+        old_flat=flatten_build(previous)
+        new_flat=flatten_build(build)
+        keys=sorted(set(old_flat)|set(new_flat))
+        changes=[]
+        for key in keys:
+            old=old_flat.get(key,'<not set>')
+            new=new_flat.get(key,'<not set>')
+            if old==new: continue
+            changes.append({
+                'field':display_field(key),
+                'before':compact_value(old),
+                'after':compact_value(new)
+            })
+        if changes:
+            build['updated']=today
+            history.setdefault(bid,[])
+            history[bid].append({'date':today,'changes':changes})
+            history[bid]=history[bid][-30:]
+            snapshots[bid]=build
+            changed+=1
+        else:
+            snapshots[bid]=build
+
+    # Keep snapshots/history only for builds that still exist in one of the source lists.
+    snapshots={bid:snapshots[bid] for bid in current if bid in snapshots}
+    history={bid:rows for bid,rows in history.items() if bid in current and rows}
+    state={'schema_version':1,'snapshots':snapshots,'history':history}
+    CHANGELOG.parent.mkdir(parents=True,exist_ok=True)
+    CHANGELOG.write_text(json.dumps(state,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    for path,rows in source_rows.items():
+        path.write_text(json.dumps(rows,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    print(f'Build changelogs: recorded changes for {changed} build(s); tracking {len(current)} build(s)')
+
 def main():
+    update_build_changelogs()
     builds=json.loads(BUILDS.read_text(encoding='utf-8'))
     if ROAMING.exists():
         builds += json.loads(ROAMING.read_text(encoding='utf-8'))

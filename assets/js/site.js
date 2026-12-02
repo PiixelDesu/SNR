@@ -37,10 +37,18 @@ document.querySelectorAll("#year").forEach(x=>x.textContent=new Date().getFullYe
      GuildBuildPortal.gw2Icons()
    ]);
 
+   const recentlyUpdated=(value)=>{
+     if(!value)return false;
+     const date=new Date(`${value}T00:00:00Z`);
+     if(Number.isNaN(date.getTime()))return false;
+     const age=Date.now()-date.getTime();
+     return age>=0&&age<30*24*60*60*1000;
+   };
    const cards=(list)=>list.map(b=>`
-     <a class="matrix-build-item" href="build/?id=${encodeURIComponent(b.id)}&source=${buildSource}">
+     <a class="matrix-build-item${recentlyUpdated(b.updated)?" is-recently-updated":""}" href="build/?id=${encodeURIComponent(b.id)}&source=${buildSource}">
        ${GuildBuildPortal.iconForBuild(b,icons)?`<img class="spec-icon" src="${GuildBuildPortal.esc(GuildBuildPortal.iconForBuild(b,icons))}" alt="" loading="lazy">`:`<span class="spec-icon spec-icon-placeholder" aria-hidden="true"></span>`}
        <span class="build-label"><strong>${GuildBuildPortal.esc(b.name)}</strong><small>${GuildBuildPortal.esc(b.specialization||"")}</small></span>
+       ${recentlyUpdated(b.updated)?'<span class="build-updated-badge" title="Updated within the last 30 days">Updated</span>':""}
      </a>`).join("");
 
    // Shared with /squad/: each support build can occupy more than one role.

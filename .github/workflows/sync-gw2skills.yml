@@ -30,7 +30,7 @@ jobs:
           echo "Generated $(find assets/gw2/classes -type f | wc -l) local class icon files"
       - name: Commit generated build data
         run: |
-          git add data/gw2-build-codes.json data/gw2-item-cache.json data/gw2-mechanics-debug.json data/gw2-class-icons.json assets/gw2/items assets/gw2/classes
+          git add data/gw2-build-codes.json data/gw2-item-cache.json data/gw2-mechanics-debug.json data/gw2-class-icons.json data/build-changelogs.json data/builds.json data/roaming.json data/guildies.json assets/gw2/items assets/gw2/classes
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

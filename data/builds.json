@@ -173,7 +173,10 @@
     "status": "approved",
     "updated": "2026-10-20",
     "notes": "",
-    "supportRole": ["second", "third"]
+    "supportRole": [
+      "second",
+      "third"
+    ]
   },
   {
     "id": "power-untamed",
@@ -223,7 +226,10 @@
     "status": "approved",
     "updated": "2026-10-14",
     "notes": "",
-    "supportRole": ["first", "third"]
+    "supportRole": [
+      "first",
+      "third"
+    ]
   },
   {
     "id": "power-scourge",
