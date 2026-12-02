@@ -874,25 +874,22 @@ body[data-page="build"] .build-advice-panel .notes{font-size:14px;line-height:1.
 @media(max-width:430px){.trinket-amulet-stack{grid-template-rows:auto auto}}
 
 
-/* Build freshness and version history */
+/* Build freshness and version history.
+   Keep the update hint on the whole card so it doesn't compete with the build name.
+   The native title tooltip remains available anywhere on a recently updated card. */
 .matrix-build-item { position: relative; }
-.matrix-build-item.is-recently-updated { padding-right: 5.2rem; }
-.build-updated-badge {
-  display: inline-flex;
-  align-items: center;
-  position: absolute;
-  right: .55rem;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 1px solid rgba(112, 205, 157, .38);
-  border-radius: 999px;
-  padding: .18rem .48rem;
-  color: #a7e8c1;
-  background: rgba(42, 116, 79, .18);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .01em;
-  white-space: nowrap;
+.matrix-build-item.is-recently-updated {
+  border-color: rgba(112, 205, 157, .48);
+  background: rgba(42, 116, 79, .075);
+}
+.matrix-build-item.is-recently-updated:hover,
+.matrix-build-item.is-recently-updated:focus-visible {
+  border-color: rgba(130, 224, 173, .72);
+  background: rgba(42, 116, 79, .13);
+}
+.matrix-build-item.is-recently-updated:focus-visible {
+  outline: 2px solid rgba(130, 224, 173, .7);
+  outline-offset: 2px;
 }
 .build-changelog {
   margin-top: 1.5rem;
@@ -924,7 +921,5 @@ body[data-page="build"] .build-advice-panel .notes{font-size:14px;line-height:1.
 .changelog-diff ins { color: #a7e8c1; text-decoration: none; }
 .changelog-empty p { margin-bottom: 0; color: var(--muted, #a5b0b8); }
 @media (max-width: 560px) {
-  .matrix-build-item.is-recently-updated { padding-right: 4.7rem; }
-  .build-updated-badge { right: .4rem; font-size: .62rem; }
   .changelog-heading { align-items: start; }
 }
