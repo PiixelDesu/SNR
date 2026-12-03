@@ -13,6 +13,8 @@ ITEM_CACHE=ROOT/'data'/'gw2-item-cache.json'
 ITEM_ASSETS=ROOT/'assets'/'gw2'/'items'
 CLASS_ASSETS=ROOT/'assets'/'gw2'/'classes'
 CLASS_ICONS=ROOT/'data'/'gw2-class-icons.json'
+WEAPON_ASSETS=ROOT/'assets'/'gw2'/'weapons'
+WEAPON_ICONS=ROOT/'data'/'gw2-weapon-icons.json'
 MECH_DEBUG=ROOT/'data'/'gw2-mechanics-debug.json'
 GW2SYNC_AGENT='SNR-Builds/3.0 (+https://github.com/PiixelDesu/SNR)'
 B64=re.compile(r'(?<![A-Za-z0-9+/_-])([A-Za-z0-9+/_-]{36,}={0,2})(?![A-Za-z0-9+/_-])')
@@ -57,6 +59,52 @@ def sync_class_icons():
             icons[kind][name]=target.relative_to(ROOT).as_posix()
     CLASS_ICONS.write_text(json.dumps(icons,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(f'GW2 class icons: {len(icons["professions"])} professions, {len(icons["specializations"])} specializations cached locally')
+
+# Weapon type names as the official API spells them -> file slug. Basic-rarity weapons of one
+# type all share a single skin, which is the icon shown on the wiki's "Basic weapons" page.
+WEAPON_API_TYPES={'Axe':'axe','Dagger':'dagger','Focus':'focus','Greatsword':'greatsword','Hammer':'hammer',
+    'Harpoon':'harpoon','LongBow':'longbow','Mace':'mace','Pistol':'pistol','Rifle':'rifle','Scepter':'scepter',
+    'Shield':'shield','ShortBow':'shortbow','Speargun':'speargun','Spear':'spear','Staff':'staff','Sword':'sword',
+    'Torch':'torch','Trident':'trident','Warhorn':'warhorn'}
+
+def sync_weapon_icons():
+    """Download one basic-rarity icon per weapon type into assets/gw2/weapons. Skipped once all exist."""
+    try: have=json.loads(WEAPON_ICONS.read_text(encoding='utf-8'))
+    except Exception: have={}
+    have={k:v for k,v in have.items() if (ROOT/v).exists()}
+    missing={t:slug for t,slug in WEAPON_API_TYPES.items() if slug not in have}
+    if not missing:
+        print('Weapon icons: all cached'); return
+    print(f'Weapon icons: looking for {len(missing)} type(s)')
+    best={}  # type -> (priority, icon url); Basic first, then Fine as a fallback
+    try:
+        ids=gw2_api('items'); pages=(len(ids)+199)//200
+        def fetch_page(page): return gw2_api(f'items?page={page}&page_size=200')
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            for fut in as_completed([pool.submit(fetch_page,p) for p in range(pages)]):
+                try: rows=fut.result()
+                except Exception as e: print(f'WARN item page failed: {e}'); continue
+                for item in rows:
+                    if item.get('type')!='Weapon' or not item.get('icon'): continue
+                    t=(item.get('details') or {}).get('type')
+                    if t not in missing: continue
+                    prio={'Basic':0,'Fine':1}.get(item.get('rarity'))
+                    if prio is None: continue
+                    if t not in best or prio<best[t][0]: best[t]=(prio,item['icon'])
+    except Exception as e:
+        print('WARN weapon icon lookup failed:',e)
+    WEAPON_ASSETS.mkdir(parents=True,exist_ok=True)
+    for t,(prio,url) in best.items():
+        slug=missing[t]; target=WEAPON_ASSETS/f'{slug}.png'
+        try:
+            if not target.exists():
+                req=urllib.request.Request(url,headers={'User-Agent':GW2SYNC_AGENT,'Accept':'image/*'})
+                with urllib.request.urlopen(req,timeout=30) as r: target.write_bytes(r.read())
+            have[slug]=target.relative_to(ROOT).as_posix()
+        except Exception as e: print(f'WARN icon download failed for {t}: {e}')
+    WEAPON_ICONS.write_text(json.dumps(dict(sorted(have.items())),indent=2)+'\n',encoding='utf-8')
+    print(f'Weapon icons: {len(have)}/{len(WEAPON_API_TYPES)} available; no icon for: '+(', '.join(s for s in WEAPON_API_TYPES.values() if s not in have) or 'none'))
+
 
 def load_item_cache():
     try:
@@ -772,6 +820,7 @@ def main():
         if entry.get('equipment'): entry['equipment']=enrich_equipment(entry['equipment'],item_meta)
     
     sync_class_icons()
+    sync_weapon_icons()
     update_build_changelogs(result)
     OUT.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     MECH_DEBUG.write_text(json.dumps(mech_debug,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
