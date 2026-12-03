@@ -10,13 +10,13 @@
       "content": {
         "Traits | Skirmishing": "Trapper's Expertise / Fang and Claw / Quick Draw",
         "Traits | Nature Magic": "Wellspring / Windborne Notes / Nature's Vengeance",
-        "Traits | Druid": "Druidic Clarity / Grace of the Land / Lingering Light",
+        "Traits | Druid": "Druidic Clarity / Grace of the Land / Cultivated Synergy",
         "Skills | Heal": "Healing Spring",
         "Skills | Utility 1": "Frost Spirit",
-        "Skills | Utility 2": "Glyph of Alignment",
-        "Skills | Utility 3": "\"Protect Me!\"",
+        "Skills | Utility 2": "\"Protect Me!\"",
+        "Skills | Utility 3": "Glyph of Alignment",
         "Skills | Elite": "Spirit of Nature",
-        "Pets | Land": "Juvenile Warclaw, Juvenile Siege Turtle",
+        "Pets | Land": "Juvenile Brown Bear, Juvenile Siege Turtle",
         "Pets | Aquatic": "Juvenile Brown Bear",
         "Armor | Head | Stats": "Minstrel",
         "Armor | Head | Rune": "Superior Rune of the Monk",
@@ -38,7 +38,7 @@
         "Armor | Feet | Infusions": "Healing WvW Infusion",
         "Weapons | Weapon set 1 · Main hand | Weapon": "Staff",
         "Weapons | Weapon set 1 · Main hand | Stats": "Minstrel",
-        "Weapons | Weapon set 1 · Main hand | Sigils": "Superior Sigil of Transference + Superior Sigil of Life",
+        "Weapons | Weapon set 1 · Main hand | Sigils": "Superior Sigil of Transference + Superior Sigil of Energy",
         "Weapons | Weapon set 1 · Main hand | Infusions": "2x Healing WvW Infusion",
         "Weapons | Weapon set 2 · Main hand | Weapon": "Mace",
         "Weapons | Weapon set 2 · Main hand | Stats": "Minstrel",
@@ -46,11 +46,11 @@
         "Weapons | Weapon set 2 · Main hand | Infusions": "2x Healing WvW Infusion",
         "Weapons | Weapon set 2 · Off hand | Weapon": "Warhorn",
         "Weapons | Weapon set 2 · Off hand | Stats": "Minstrel",
-        "Weapons | Weapon set 2 · Off hand | Sigils": "Superior Sigil of Energy",
+        "Weapons | Weapon set 2 · Off hand | Sigils": "Superior Sigil of Benevolence",
         "Weapons | Weapon set 2 · Off hand | Infusions": "Healing WvW Infusion",
         "Weapons | Aquatic 1 | Weapon": "Harpoon Gun",
         "Weapons | Aquatic 1 | Stats": "Minstrel",
-        "Weapons | Aquatic 1 | Sigils": "Superior Sigil of Life",
+        "Weapons | Aquatic 1 | Sigils": "Superior Sigil of Benevolence",
         "Weapons | Aquatic 2 | Weapon": "Spear",
         "Weapons | Aquatic 2 | Stats": "Minstrel",
         "Trinkets | Amulet | Stats": "Minstrel",
@@ -1872,7 +1872,7 @@
       "content": {
         "Traits | Strength": "Peak Performance / Great Fortitude / Berserker's Power",
         "Traits | Discipline": "Warrior's Sprint / Destruction of the Empowered / Burst Mastery",
-        "Traits | Berserker": "none / none / none",
+        "Traits | Berserker": "Smash Brawler / Blood Reaction / Bloody Roar",
         "Skills | Heal": "Blood Reckoning",
         "Skills | Utility 1": "Balanced Stance",
         "Skills | Utility 2": "Signet of Fury",
@@ -3791,6 +3791,60 @@
             "field": "Weapon set 1 · Main hand & Off hand stats",
             "before": "Marauder",
             "after": "Berserker"
+          }
+        ]
+      }
+    ],
+    "zerg:heal-druid": [
+      {
+        "date": "2026-12-03",
+        "changes": [
+          {
+            "field": "Land pets",
+            "before": "Juvenile Warclaw, Juvenile Siege Turtle",
+            "after": "Juvenile Brown Bear, Juvenile Siege Turtle"
+          },
+          {
+            "field": "Utility 2 skill",
+            "before": "Glyph of Alignment",
+            "after": "\"Protect Me!\""
+          },
+          {
+            "field": "Utility 3 skill",
+            "before": "\"Protect Me!\"",
+            "after": "Glyph of Alignment"
+          },
+          {
+            "field": "Druid traits",
+            "before": "Druidic Clarity / Grace of the Land / Lingering Light",
+            "after": "Druidic Clarity / Grace of the Land / Cultivated Synergy"
+          },
+          {
+            "field": "Aquatic 1 sigils",
+            "before": "Superior Sigil of Life",
+            "after": "Superior Sigil of Benevolence"
+          },
+          {
+            "field": "Weapon set 1 · Main hand sigils",
+            "before": "Superior Sigil of Transference + Superior Sigil of Life",
+            "after": "Superior Sigil of Transference + Superior Sigil of Energy"
+          },
+          {
+            "field": "Weapon set 2 · Off hand sigils",
+            "before": "Superior Sigil of Energy",
+            "after": "Superior Sigil of Benevolence"
+          }
+        ]
+      }
+    ],
+    "zerg:power-berserker": [
+      {
+        "date": "2026-12-03",
+        "changes": [
+          {
+            "field": "Berserker traits",
+            "before": "none / none / none",
+            "after": "Smash Brawler / Blood Reaction / Bloody Roar"
           }
         ]
       }

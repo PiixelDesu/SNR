@@ -1,7 +1,7 @@
 {
   "zerg:heal-druid": {
-    "chat_code": "[&DQQeFxkeBSmhAAAAvAAAANUSAAC7AAAAlwEAAEZCBQAAAAAAAAAAAAAAAAA=]",
-    "source": "https://gw2skills.net/editor/?POwEYKNssCGCbhFyIxyVyrlez9UIrA-DWJYjR9fhEUSkZIUdF471hQEg9wbp9NLA-w",
+    "chat_code": "[&DQQeFxkeBRmhAAAAvAAAALsAAADVEgAAlwEAAAVCBQAAAAAAAAAAAAAAAAA=]",
+    "source": "https://gw2skills.net/editor/?POwEYKNssCGCLktwIxyVyrldir3zKA-DWJYjR9fhkUYkZCUdF471hQEg9wbp9NLA-w",
     "overview": {
       "traits": [
         {
@@ -25,7 +25,7 @@
           "picks": [
             "Druidic Clarity",
             "Grace of the Land",
-            "Lingering Light"
+            "Cultivated Synergy"
           ]
         }
       ],
@@ -40,11 +40,11 @@
         },
         {
           "slot": "Utility 2",
-          "name": "Glyph of Alignment"
+          "name": "\"Protect Me!\""
         },
         {
           "slot": "Utility 3",
-          "name": "\"Protect Me!\""
+          "name": "Glyph of Alignment"
         },
         {
           "slot": "Elite",
@@ -53,7 +53,7 @@
       ],
       "pets": {
         "land": [
-          "Juvenile Warclaw",
+          "Juvenile Brown Bear",
           "Juvenile Siege Turtle"
         ],
         "water": [
@@ -184,9 +184,9 @@
               "type": "UpgradeComponent"
             },
             {
-              "name": "Superior Sigil of Life",
-              "id": 24582,
-              "icon": "assets/gw2/items/24582.png",
+              "name": "Superior Sigil of Energy",
+              "id": 24607,
+              "icon": "assets/gw2/items/24607.png",
               "type": "UpgradeComponent"
             }
           ],
@@ -238,9 +238,9 @@
           "stat": "Minstrel",
           "sigils": [
             {
-              "name": "Superior Sigil of Energy",
-              "id": 24607,
-              "icon": "assets/gw2/items/24607.png",
+              "name": "Superior Sigil of Benevolence",
+              "id": 24584,
+              "icon": "assets/gw2/items/24584.png",
               "type": "UpgradeComponent"
             }
           ],
@@ -259,9 +259,9 @@
           "stat": "Minstrel",
           "sigils": [
             {
-              "name": "Superior Sigil of Life",
-              "id": 24582,
-              "icon": "assets/gw2/items/24582.png",
+              "name": "Superior Sigil of Benevolence",
+              "id": 24584,
+              "icon": "assets/gw2/items/24584.png",
               "type": "UpgradeComponent"
             }
           ],
@@ -11311,8 +11311,8 @@
     }
   },
   "zerg:power-berserker": {
-    "chat_code": "[&DQIEHzM6EgDyEgAAsgAAAK8AAACpAAAAnAAAAAAAAAAAAAAAAAAAAAAAAAA=]",
-    "source": "https://gw2skills.net/editor/?PKgAMJlRwEZUsJWJO+W6NAA-DWZYBRF5SMI/5QRFUINFG1lAVUB2e6IAjjIBsHuNIJg3i+nRAA-w",
+    "chat_code": "[&DQIEHzM6EhXyEgAAsgAAAK8AAACpAAAAnAAAAAAAAAAAAAAAAAAAAAAAAAA=]",
+    "source": "https://gw2skills.net/editor/?PKgAMJlRwEZUsJWJO+W6tKA-DWZYBRF5SMI/5QRFUINFG1lAVUB2e6IAjjIBsHuNIJg3i+nRAA-w",
     "overview": {
       "traits": [
         {
@@ -11334,9 +11334,9 @@
         {
           "spec": "Berserker",
           "picks": [
-            "none",
-            "none",
-            "none"
+            "Smash Brawler",
+            "Blood Reaction",
+            "Bloody Roar"
           ]
         }
       ],
