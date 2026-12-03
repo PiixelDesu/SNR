@@ -1,5 +1,5 @@
 {
-  "power-amalgam": {
+  "zerg:power-amalgam": {
     "specialization": "amalgam",
     "quicklink": "PegAIJlJw8YdMb2NO2LfzOFo90rHA-DWhYBRFCeLoBxQ5hMHyIiBpZRUPEqkJSPLEgA2DvmqMDAA-w",
     "selected_extra_ids": [
@@ -190,9 +190,9 @@
           }
         },
         "armor": {
-          "gloves": {
+          "coat": {
             "item": [
-              273,
+              288,
               1
             ],
             "up": [
@@ -220,9 +220,9 @@
               356
             ]
           },
-          "coat": {
+          "gloves": {
             "item": [
-              288,
+              273,
               1
             ],
             "up": [
@@ -250,7 +250,7 @@
               356
             ]
           },
-          "leggings": {
+          "helm": {
             "item": [
               273,
               1
@@ -265,7 +265,7 @@
               356
             ]
           },
-          "helm": {
+          "leggings": {
             "item": [
               273,
               1
@@ -282,9 +282,9 @@
           }
         },
         "trinket": {
-          "earring2": {
+          "earring1": {
             "item": [
-              336,
+              356,
               1
             ],
             "up": [
@@ -295,40 +295,6 @@
             ],
             "inf": [
               356,
-              0,
-              0
-            ]
-          },
-          "ring1": {
-            "item": [
-              350,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356,
-              356,
-              356
-            ]
-          },
-          "amulet": {
-            "item": [
-              350,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              0,
               0,
               0
             ]
@@ -350,9 +316,26 @@
               0
             ]
           },
-          "earring1": {
+          "ring1": {
             "item": [
+              350,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
               356,
+              356,
+              356
+            ]
+          },
+          "earring2": {
+            "item": [
+              336,
               1
             ],
             "up": [
@@ -382,6 +365,23 @@
               356,
               356,
               356
+            ]
+          },
+          "amulet": {
+            "item": [
+              350,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              0,
+              0,
+              0
             ]
           }
         },
@@ -5640,7 +5640,7 @@
       }
     }
   },
-  "power-evoker": {
+  "zerg:power-evoker": {
     "specialization": "evoker",
     "quicklink": "PGhEQjWGMLhNzoYn4orsNrUCHAA-DWRYBRFIGB9FSThRtJQFVgtnOCQA7h3C9nRAA-w",
     "selected_extra_ids": [
@@ -5844,7 +5844,7 @@
               356
             ]
           },
-          "gloves": {
+          "shoulders": {
             "item": [
               273,
               1
@@ -5889,7 +5889,7 @@
               356
             ]
           },
-          "coat": {
+          "gloves": {
             "item": [
               273,
               1
@@ -5904,7 +5904,7 @@
               356
             ]
           },
-          "shoulders": {
+          "coat": {
             "item": [
               273,
               1
@@ -5921,40 +5921,6 @@
           }
         },
         "trinket": {
-          "back": {
-            "item": [
-              399,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356,
-              356,
-              0
-            ]
-          },
-          "ring1": {
-            "item": [
-              356,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356,
-              356,
-              356
-            ]
-          },
           "ring2": {
             "item": [
               356,
@@ -5972,7 +5938,24 @@
               356
             ]
           },
-          "amulet": {
+          "back": {
+            "item": [
+              399,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              356,
+              356,
+              0
+            ]
+          },
+          "earring2": {
             "item": [
               356,
               1
@@ -5984,7 +5967,7 @@
               ]
             ],
             "inf": [
-              0,
+              356,
               0,
               0
             ]
@@ -6006,7 +5989,24 @@
               0
             ]
           },
-          "earring2": {
+          "amulet": {
+            "item": [
+              356,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ring1": {
             "item": [
               356,
               1
@@ -6019,8 +6019,8 @@
             ],
             "inf": [
               356,
-              0,
-              0
+              356,
+              356
             ]
           }
         },
@@ -12976,7 +12976,7 @@
       }
     }
   },
-  "heal-evoker": {
+  "zerg:heal-evoker": {
     "specialization": "evoker",
     "quicklink": "PGhAYZlBzsYYMZWNm2WXTfluBAA-DWJYjRFfhkURkaEUdK471hQEg9wbp%2FNLA-w",
     "selected_extra_ids": [
@@ -13165,7 +13165,7 @@
           }
         },
         "armor": {
-          "coat": {
+          "shoulders": {
             "item": [
               274,
               1
@@ -13181,21 +13181,6 @@
             ]
           },
           "gloves": {
-            "item": [
-              274,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              364
-            ]
-          },
-          "shoulders": {
             "item": [
               274,
               1
@@ -13240,6 +13225,21 @@
               364
             ]
           },
+          "coat": {
+            "item": [
+              274,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              364
+            ]
+          },
           "helm": {
             "item": [
               274,
@@ -13257,7 +13257,7 @@
           }
         },
         "trinket": {
-          "earring2": {
+          "earring1": {
             "item": [
               357,
               1
@@ -13274,9 +13274,9 @@
               0
             ]
           },
-          "back": {
+          "earring2": {
             "item": [
-              402,
+              357,
               1
             ],
             "up": [
@@ -13287,7 +13287,7 @@
             ],
             "inf": [
               364,
-              364,
+              0,
               0
             ]
           },
@@ -13308,23 +13308,6 @@
               364
             ]
           },
-          "earring1": {
-            "item": [
-              357,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              364,
-              0,
-              0
-            ]
-          },
           "amulet": {
             "item": [
               357,
@@ -13339,6 +13322,23 @@
             "inf": [
               0,
               0,
+              0
+            ]
+          },
+          "back": {
+            "item": [
+              402,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              364,
+              364,
               0
             ]
           },
@@ -19729,7 +19729,7 @@
       }
     }
   },
-  "power-fresh-air-evoker": {
+  "roaming:power-fresh-air-evoker": {
     "specialization": "evoker",
     "quicklink": "PGABs2t3lFUw2SZzNPv6Wd1WUX/zKlwBAA-DWRYiBPH9tCppootCo3Uw27FBIg9zbR/5KA-w",
     "selected_extra_ids": [
@@ -19939,37 +19939,7 @@
               356
             ]
           },
-          "gloves": {
-            "item": [
-              288,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356
-            ]
-          },
           "helm": {
-            "item": [
-              288,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356
-            ]
-          },
-          "leggings": {
             "item": [
               288,
               1
@@ -20013,10 +19983,74 @@
             "inf": [
               356
             ]
+          },
+          "leggings": {
+            "item": [
+              288,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              356
+            ]
+          },
+          "gloves": {
+            "item": [
+              288,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              356
+            ]
           }
         },
         "trinket": {
           "ring2": {
+            "item": [
+              356,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              356,
+              356,
+              356
+            ]
+          },
+          "back": {
+            "item": [
+              399,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              356,
+              356,
+              0
+            ]
+          },
+          "ring1": {
             "item": [
               356,
               1
@@ -20050,23 +20084,6 @@
               0
             ]
           },
-          "ring1": {
-            "item": [
-              356,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356,
-              356,
-              356
-            ]
-          },
           "earring1": {
             "item": [
               356,
@@ -20098,23 +20115,6 @@
             "inf": [
               0,
               0,
-              0
-            ]
-          },
-          "back": {
-            "item": [
-              399,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356,
-              356,
               0
             ]
           }
@@ -27071,7 +27071,7 @@
       }
     }
   },
-  "power-daggers-evoker": {
+  "roaming:power-daggers-evoker": {
     "specialization": "evoker",
     "quicklink": "PGABgihjlFUwoLbb1NvoXdoWyP7TVlyBAA-DWJYiRPfZ0bCkdBY7HiAEwe4to/cFA-w",
     "selected_extra_ids": [
@@ -27266,6 +27266,21 @@
           }
         },
         "armor": {
+          "helm": {
+            "item": [
+              273,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              356
+            ]
+          },
           "coat": {
             "item": [
               273,
@@ -27281,7 +27296,7 @@
               356
             ]
           },
-          "helm": {
+          "gloves": {
             "item": [
               273,
               1
@@ -27340,10 +27355,12 @@
             "inf": [
               356
             ]
-          },
-          "gloves": {
+          }
+        },
+        "trinket": {
+          "back": {
             "item": [
-              273,
+              399,
               1
             ],
             "up": [
@@ -27353,11 +27370,28 @@
               ]
             ],
             "inf": [
-              356
+              356,
+              356,
+              0
             ]
-          }
-        },
-        "trinket": {
+          },
+          "amulet": {
+            "item": [
+              356,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              0,
+              0,
+              0
+            ]
+          },
           "ring2": {
             "item": [
               356,
@@ -27373,23 +27407,6 @@
               356,
               356,
               356
-            ]
-          },
-          "earring1": {
-            "item": [
-              356,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              356,
-              0,
-              0
             ]
           },
           "earring2": {
@@ -27426,7 +27443,7 @@
               356
             ]
           },
-          "amulet": {
+          "earring1": {
             "item": [
               356,
               1
@@ -27438,25 +27455,8 @@
               ]
             ],
             "inf": [
-              0,
-              0,
-              0
-            ]
-          },
-          "back": {
-            "item": [
-              399,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
               356,
-              356,
+              0,
               0
             ]
           }
@@ -34042,7 +34042,7 @@
       }
     }
   },
-  "celestial-spear-amalgam": {
+  "roaming:celestial-spear-amalgam": {
     "specialization": "amalgam",
     "quicklink": "PegEQjWmcBrurR336KcpVaxeZOvVg2DPfA-D2IY1oq/QyRYkpEoXVgHPREgw1PvF6nrAA-w",
     "selected_extra_ids": [
@@ -34239,22 +34239,7 @@
           }
         },
         "armor": {
-          "shoulders": {
-            "item": [
-              290,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              355
-            ]
-          },
-          "coat": {
+          "helm": {
             "item": [
               290,
               1
@@ -34284,7 +34269,37 @@
               355
             ]
           },
+          "coat": {
+            "item": [
+              290,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              355
+            ]
+          },
           "leggings": {
+            "item": [
+              290,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              355
+            ]
+          },
+          "shoulders": {
             "item": [
               290,
               1
@@ -34313,10 +34328,12 @@
             "inf": [
               355
             ]
-          },
-          "helm": {
+          }
+        },
+        "trinket": {
+          "earring1": {
             "item": [
-              290,
+              351,
               1
             ],
             "up": [
@@ -34326,11 +34343,11 @@
               ]
             ],
             "inf": [
-              355
+              355,
+              0,
+              0
             ]
-          }
-        },
-        "trinket": {
+          },
           "earring2": {
             "item": [
               351,
@@ -34348,9 +34365,9 @@
               0
             ]
           },
-          "back": {
+          "ring2": {
             "item": [
-              389,
+              351,
               1
             ],
             "up": [
@@ -34362,7 +34379,7 @@
             "inf": [
               355,
               355,
-              0
+              355
             ]
           },
           "amulet": {
@@ -34378,23 +34395,6 @@
             ],
             "inf": [
               0,
-              0,
-              0
-            ]
-          },
-          "earring1": {
-            "item": [
-              351,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              355,
               0,
               0
             ]
@@ -34416,9 +34416,9 @@
               355
             ]
           },
-          "ring2": {
+          "back": {
             "item": [
-              351,
+              389,
               1
             ],
             "up": [
@@ -34430,7 +34430,7 @@
             "inf": [
               355,
               355,
-              355
+              0
             ]
           }
         },
@@ -39689,7 +39689,7 @@
       }
     }
   },
-  "condition-spear-amalgam": {
+  "roaming:condition-spear-amalgam": {
     "specialization": "amalgam",
     "quicklink": "PegEQjWmMjmpxqZ34odZOvVgyDPfA-DWJYkRV/hkjwITJQvqAFetIAhrfeLVJXBA-w",
     "selected_extra_ids": [
@@ -39880,22 +39880,7 @@
           }
         },
         "armor": {
-          "helm": {
-            "item": [
-              275,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              355
-            ]
-          },
-          "gloves": {
+          "coat": {
             "item": [
               275,
               1
@@ -39925,7 +39910,37 @@
               355
             ]
           },
+          "helm": {
+            "item": [
+              275,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              355
+            ]
+          },
           "leggings": {
+            "item": [
+              275,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              355
+            ]
+          },
+          "gloves": {
             "item": [
               275,
               1
@@ -39954,58 +39969,9 @@
             "inf": [
               355
             ]
-          },
-          "coat": {
-            "item": [
-              275,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              355
-            ]
           }
         },
         "trinket": {
-          "earring1": {
-            "item": [
-              358,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              355,
-              0,
-              0
-            ]
-          },
-          "ring2": {
-            "item": [
-              358,
-              1
-            ],
-            "up": [
-              [
-                "<depth>",
-                "<depth>"
-              ]
-            ],
-            "inf": [
-              355,
-              355,
-              355
-            ]
-          },
           "earring2": {
             "item": [
               358,
@@ -40040,7 +40006,24 @@
               0
             ]
           },
-          "ring1": {
+          "earring1": {
+            "item": [
+              358,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              355,
+              0,
+              0
+            ]
+          },
+          "ring2": {
             "item": [
               358,
               1
@@ -40072,6 +40055,23 @@
               355,
               355,
               0
+            ]
+          },
+          "ring1": {
+            "item": [
+              358,
+              1
+            ],
+            "up": [
+              [
+                "<depth>",
+                "<depth>"
+              ]
+            ],
+            "inf": [
+              355,
+              355,
+              355
             ]
           }
         },
