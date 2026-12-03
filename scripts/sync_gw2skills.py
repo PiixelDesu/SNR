@@ -730,11 +730,29 @@ def main():
     try: old=json.loads(OUT.read_text(encoding='utf-8'))
     except Exception: old={}
     result={}; failures=[]; dbcache={}; mech_debug={}
+
+    def fetch_build_page(build):
+        bid=build['_key']; url=build.get('gw2skills','')
+        if not build.get('id') or 'gw2skills.net' not in url.lower(): return bid,None,None
+        try: return bid,fetch(url),None
+        except Exception as e: return bid,None,e
+
+    fetch_started=time.monotonic()
+    fetched={}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures=[pool.submit(fetch_build_page,b) for b in builds]
+        for future in as_completed(futures):
+            bid,doc,error=future.result()
+            if doc is not None or error is not None: fetched[bid]=(doc,error)
+    print(f'GW2Skills pages: fetched {len(fetched)} in {time.monotonic()-fetch_started:.1f}s (up to 8 at a time)')
+
     for b in builds:
         bid=b['_key']; url=b.get('gw2skills','')
         if not b.get('id') or 'gw2skills.net' not in url.lower():continue
         try:
-            doc=fetch(url); preload,dbid=extract_preload(doc)
+            doc,fetch_error=fetched[bid]
+            if fetch_error: raise fetch_error
+            preload,dbid=extract_preload(doc)
             code=as_build_code((preload or {}).get('chatlink','')) or extract_code(doc)
             if not code: raise RuntimeError(f'no valid build-template payload found in {len(doc)} bytes')
             entry={'chat_code':code,'source':url}
