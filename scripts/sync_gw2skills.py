@@ -14,7 +14,7 @@ ITEM_ASSETS=ROOT/'assets'/'gw2'/'items'
 CLASS_ASSETS=ROOT/'assets'/'gw2'/'classes'
 CLASS_ICONS=ROOT/'data'/'gw2-class-icons.json'
 MECH_DEBUG=ROOT/'data'/'gw2-mechanics-debug.json'
-GW2SYNC_AGENT='SNR-Builds/3.0 (+https://github.com/PiixelDesu/tel-builds)'
+GW2SYNC_AGENT='SNR-Builds/3.0 (+https://github.com/PiixelDesu/SNR)'
 B64=re.compile(r'(?<![A-Za-z0-9+/_-])([A-Za-z0-9+/_-]{36,}={0,2})(?![A-Za-z0-9+/_-])')
 BRACKETED=re.compile(r'\[\s*&\s*([A-Za-z0-9+/_=-]{20,})\s*\]')
 
@@ -495,128 +495,218 @@ def specialization_mechanics_from(preload, db, specialization=""):
     return {'type':'familiar' if spec=='evoker' else 'morphs','selections':picked[:limit]}
 
 CHANGELOG=ROOT/'data'/'build-changelogs.json'
-BUILD_SOURCES=[BUILDS,ROAMING,GUILDIES]
+# (state key prefix, file). Keys are "<source>:<build id>" everywhere, because the
+# same id can exist in more than one list (e.g. support-troubadour in zerg and roaming).
+BUILD_SOURCES=[('zerg',BUILDS),('roaming',ROAMING),('guildies',GUILDIES)]
+PROF_BY_CODE={1:'Guardian',2:'Warrior',3:'Engineer',4:'Ranger',5:'Thief',6:'Elementalist',7:'Mesmer',8:'Necromancer',9:'Revenant'}
+LEGENDS={1:'Dragon Stance',2:'Assassin Stance',3:'Dwarf Stance',4:'Demon Stance',5:'Renegade Stance',6:'Centaur Stance',7:'Alliance Stance',8:'Entity Stance'}
+# Plain text fields that are worth showing in the history. The GW2Skills link and the
+# updated date are bookkeeping, not changes a player cares about.
+TEXT_FIELDS={'name':'Build name','specialization':'Specialization','notes':'Notes'}
+_api_cache={}
 
-FIELD_LABELS={
-    'name':'Build name','specialization':'Specialization','profession':'Profession',
-    'category':'Build category','description':'Description','notes':'Piixels notes of advice',
-    'gw2skills':'GW2Skills link','status':'Status','updated':'Last updated date',
-    'weapons':'Weapons','damage':'Damage tags','range':'Range tags','supportRole':'Support role',
-    'squadRoles':'Squad roles'
-}
+def api_cached(path):
+    if path not in _api_cache: _api_cache[path]=gw2_api(path)
+    return _api_cache[path]
 
-def compact_value(value):
-    if value is None: return '—'
-    if isinstance(value,bool): return 'Yes' if value else 'No'
-    if isinstance(value,(dict,list)):
-        return json.dumps(value,ensure_ascii=False,sort_keys=True)
-    text=str(value).strip()
-    return text if text else '—'
-
-def flatten_build(value,prefix=''):
-    """Flatten build data into stable paths so nested equipment/traits changes are visible."""
-    out={}
-    if isinstance(value,dict):
-        for key in sorted(value):
-            path=f'{prefix}.{key}' if prefix else str(key)
-            out.update(flatten_build(value[key],path))
-    elif isinstance(value,list):
-        if not value:
-            out[prefix]='[]'
-        else:
-            for index,item in enumerate(value):
-                out.update(flatten_build(item,f'{prefix}[{index}]'))
-    else:
-        out[prefix]=value
+def decode_template(code):
+    raw=base64.b64decode(code.strip('[]&').replace('-','+').replace('_','/')+'==')
+    if not raw or raw[0]!=13: raise ValueError('not a build template')
+    out={'profession':PROF_BY_CODE.get(raw[1],''),'specs':[],'palettes':[],'pets':[],'legends':[]}
+    o=2
+    for _ in range(3):
+        bits=raw[o+1]; out['specs'].append({'id':raw[o],'choices':[bits&3,(bits>>2)&3,(bits>>4)&3]}); o+=2
+    for _ in range(10):
+        out['palettes'].append(raw[o]|(raw[o+1]<<8)); o+=2
+    if out['profession']=='Ranger': out['pets']=list(raw[o:o+4])
+    if out['profession']=='Revenant': out['legends']=list(raw[o:o+4])
     return out
 
-def display_field(path):
-    top=path.split('.',1)[0].split('[',1)[0]
-    label=FIELD_LABELS.get(top,top.replace('_',' ').replace('-',' ').capitalize())
-    suffix=path[len(top):].strip('.')
-    return f'{label} · {suffix}' if suffix else label
+def build_overview(code):
+    """Trait / skill / pet / legend names for a template, resolved through the official API."""
+    d=decode_template(code)
+    ids=','.join(str(x['id']) for x in d['specs'] if x['id'])
+    specs={x['id']:x for x in api_cached(f'specializations?ids={ids}')} if ids else {}
+    trait_ids=[]
+    for sp in d['specs']:
+        spec=specs.get(sp['id'])
+        if not spec: continue
+        for tier,choice in enumerate(sp['choices']):
+            if choice: trait_ids.append(spec['major_traits'][tier*3+choice-1])
+    traits={x['id']:x['name'] for x in api_cached('traits?ids='+','.join(map(str,trait_ids)))} if trait_ids else {}
+    prof=api_cached(f"professions/{d['profession']}?v=latest")
+    by_palette={p:i for p,i in prof.get('skills_by_palette',[])}
+    skill_ids=[by_palette.get(d['palettes'][i]) for i in (0,2,4,6,8)]
+    names={x['id']:x['name'] for x in api_cached('skills?ids='+','.join(str(i) for i in skill_ids if i))} if any(skill_ids) else {}
+    ov={'traits':[],'skills':[]}
+    for sp in d['specs']:
+        spec=specs.get(sp['id'])
+        if not spec: continue
+        picks=[traits.get(spec['major_traits'][t*3+c-1],'?') if c else 'none' for t,c in enumerate(sp['choices'])]
+        ov['traits'].append({'spec':spec['name'],'picks':picks})
+    labels=['Heal','Utility 1','Utility 2','Utility 3','Elite']
+    for label,sid in zip(labels,skill_ids):
+        if sid: ov['skills'].append({'slot':label,'name':names.get(sid,f'Skill {sid}')})
+    if d['profession']=='Ranger' and any(d['pets']):
+        pet_ids=sorted({x for x in d['pets'] if x})
+        pets={x['id']:x['name'] for x in api_cached('pets?ids='+','.join(map(str,pet_ids)))}
+        ov['pets']={'land':[pets.get(x,f'Pet {x}') for x in d['pets'][:2] if x],'water':[pets.get(x,f'Pet {x}') for x in d['pets'][2:] if x]}
+    if d['profession']=='Revenant' and any(d['legends']):
+        ov['legends']={'land':[LEGENDS.get(x,f'Legend {x}') for x in d['legends'][:2] if x],'water':[LEGENDS.get(x,f'Legend {x}') for x in d['legends'][2:] if x]}
+    return ov
 
-def update_build_changelogs():
-    """Compare current source builds with the last saved snapshot and append dated diffs."""
-    current={}
-    source_rows={}
-    for path in BUILD_SOURCES:
+def _name(v): return v.get('name','') if isinstance(v,dict) else (v or '')
+
+def _counted(values):
+    order=[]; counts={}
+    for v in values:
+        n=_name(v)
+        if not n: continue
+        if n not in counts: order.append(n); counts[n]=0
+        counts[n]+=1
+    return ', '.join(f'{counts[n]}x {n}' if counts[n]>1 else n for n in order)
+
+def readable_content(entry):
+    """Flat {label: text} view of everything a player can see on the build page.
+    This is what the changelog compares, so the history reads in game terms."""
+    c={}
+    ov=entry.get('overview') or {}
+    for t in ov.get('traits',[]): c[f"Traits | {t['spec']}"]=' / '.join(t['picks'])
+    for s in ov.get('skills',[]): c[f"Skills | {s['slot']}"]=s['name']
+    for k,label in (('pets','Pets'),('legends','Legends')):
+        for water,wl in (('land','land'),('water','aquatic')):
+            vals=(ov.get(k) or {}).get(water)
+            if vals: c[f'{label} | {wl.capitalize()}']=', '.join(vals)
+    mech=entry.get('mechanics') or {}
+    if mech.get('selections'):
+        c['Skills | '+('Familiar' if mech.get('type')=='familiar' else 'Morphs')]=', '.join(_name(x) or str(x.get('id')) for x in mech['selections'])
+    eq=entry.get('equipment') or {}
+    for x in eq.get('armor',[]):
+        c[f"Armor | {x['slot']} | Stats"]=x.get('stat','')
+        c[f"Armor | {x['slot']} | Rune"]=_name(x.get('rune'))
+        c[f"Armor | {x['slot']} | Infusions"]=_counted(x.get('infusions',[]))
+    for x in eq.get('weapons',[]):
+        c[f"Weapons | {x['slot']} | Weapon"]=x.get('weaponType','')
+        c[f"Weapons | {x['slot']} | Stats"]=x.get('stat','')
+        c[f"Weapons | {x['slot']} | Sigils"]=' + '.join(_name(v) for v in x.get('sigils',[]))
+        c[f"Weapons | {x['slot']} | Infusions"]=_counted(x.get('infusions',[]))
+    for x in eq.get('trinkets',[]):
+        c[f"Trinkets | {x['slot']} | Stats"]=x.get('stat','')
+        c[f"Trinkets | {x['slot']} | Infusions"]=_counted(x.get('infusions',[]))
+    for k,label in (('relic','Relic'),('enrichment','Enrichment'),('food','Food'),('utility','Utility')):
+        if eq.get(k): c[f'Other | {label}']=_name(eq[k])
+    return {k:v for k,v in c.items() if v}
+
+def _slot_label(area,slots):
+    if area=='Armor' and len(slots)==6: return 'All armor'
+    if area=='Weapons':
+        # "Weapon set 1 \u00b7 Main hand" + "Weapon set 1 \u00b7 Off hand" -> "Weapon set 1 \u00b7 Main hand & Off hand"
+        sets={}
+        for sl in slots:
+            head,_,tail=sl.partition(' \u00b7 ')
+            sets.setdefault(head,[]).append(tail)
+        return ', '.join(h+(' \u00b7 '+' & '.join(t) if all(t) else '') for h,t in sets.items())
+    return ', '.join(slots)
+
+def diff_content(old,new):
+    out=[]; grouped={}
+    for key in sorted(set(old)|set(new)):
+        before,after=old.get(key,'') or 'none',new.get(key,'') or 'none'
+        if before==after: continue
+        parts=key.split(' | ')
+        area=parts[0]
+        if area in ('Armor','Weapons','Trinkets'):
+            grouped.setdefault((area,{'Rune':'runes','Weapon':'type'}.get(parts[2],parts[2]).lower(),before,after),[]).append(parts[1])
+        elif area=='Traits': out.append({'field':f'{parts[1]} traits','before':before,'after':after})
+        elif area=='Skills': out.append({'field':parts[1] if parts[1] in ('Familiar','Morphs') else f'{parts[1]} skill','before':before,'after':after})
+        elif area in ('Pets','Legends'): out.append({'field':f'{parts[1]} {area.lower()}','before':before,'after':after})
+        else: out.append({'field':parts[1],'before':before,'after':after})
+    for (area,attr,before,after),slots in grouped.items():
+        out.append({'field':f'{_slot_label(area,slots)} {attr}','before':before,'after':after})
+    return out
+
+def current_builds():
+    cur={}
+    for src,path in BUILD_SOURCES:
         if not path.exists(): continue
-        rows=json.loads(path.read_text(encoding='utf-8'))
-        source_rows[path]=rows
-        for build in rows:
-            bid=build.get('id')
-            if bid: current[f'{"zerg" if path == BUILDS else path.stem}:{bid}']=build
+        for build in json.loads(path.read_text(encoding='utf-8')):
+            if build.get('id'): cur[f"{src}:{build['id']}"]=build
+    return cur
 
+def update_build_changelogs(result):
+    """Record what changed on each build since the last sync, in plain build terms
+    (traits, skills, gear), and stamp the build's updated date when something did."""
     try:
         state=json.loads(CHANGELOG.read_text(encoding='utf-8'))
         if not isinstance(state,dict): state={}
-    except (OSError,ValueError):
-        state={}
+    except (OSError,ValueError): state={}
     snapshots=state.get('snapshots') if isinstance(state.get('snapshots'),dict) else {}
     history=state.get('history') if isinstance(state.get('history'),dict) else {}
     today=time.strftime('%Y-%m-%d',time.gmtime())
+    current=current_builds()
+    stamped={}
     changed=0
-
-    # Existing builds in the project become the initial baseline; new builds do too.
-    # This avoids generating a noisy first-run log for every field in a build.
-    for bid,build in current.items():
-        previous=snapshots.get(bid)
-        if not isinstance(previous,dict):
-            build['updated']=today
-            snapshots[bid]=build
-            continue
-        old_flat=flatten_build(previous)
-        new_flat=flatten_build(build)
-        keys=sorted(set(old_flat)|set(new_flat))
+    for key,build in current.items():
+        entry=result.get(key)
+        content=readable_content(entry) if entry else None
+        prev=snapshots.get(key) or {}
+        # Text fields written by hand in the json files.
+        text={f:str(build.get(f) or '').strip() for f in TEXT_FIELDS}
         changes=[]
-        for key in keys:
-            old=old_flat.get(key,'<not set>')
-            new=new_flat.get(key,'<not set>')
-            if old==new: continue
-            changes.append({
-                'field':display_field(key),
-                'before':compact_value(old),
-                'after':compact_value(new)
-            })
+        if prev:
+            for f,label in TEXT_FIELDS.items():
+                if prev.get('text',{}).get(f,text[f])!=text[f]:
+                    changes.append({'field':label,'before':prev['text'][f] or 'none','after':text[f] or 'none'})
+            # content is None when the sync could not reach GW2Skills; keep the old snapshot then.
+            if content is not None and prev.get('content') is not None:
+                before=prev['content']
+                if not any(k.startswith('Traits | ') for k in before):
+                    # Snapshot predates trait/skill tracking: set that part as the baseline instead of
+                    # reporting every trait as new.
+                    skip=('Traits | ','Pets | ','Legends | ','Skills | Heal','Skills | Utility','Skills | Elite')
+                    content_cmp={k:v for k,v in content.items() if not k.startswith(skip)}
+                else: content_cmp=content
+                changes+=diff_content(before,content_cmp)
         if changes:
-            build['updated']=today
-            history.setdefault(bid,[])
-            history[bid].append({'date':today,'changes':changes})
-            history[bid]=history[bid][-30:]
-            snapshots[bid]=build
+            history.setdefault(key,[]).append({'date':today,'changes':changes})
+            history[key]=history[key][-30:]
+            stamped[key]=today
             changed+=1
-        else:
-            snapshots[bid]=build
-
-    # Keep snapshots/history only for builds that still exist in one of the source lists.
-    snapshots={bid:snapshots[bid] for bid in current if bid in snapshots}
-    history={bid:rows for bid,rows in history.items() if bid in current and rows}
-    state={'schema_version':1,'snapshots':snapshots,'history':history}
-    CHANGELOG.parent.mkdir(parents=True,exist_ok=True)
-    CHANGELOG.write_text(json.dumps(state,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    for path,rows in source_rows.items():
-        path.write_text(json.dumps(rows,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print(f'Build changelogs: recorded changes for {changed} build(s); tracking {len(current)} build(s)')
+        snapshots[key]={'text':text,'content':content if content is not None else prev.get('content')}
+    snapshots={k:v for k,v in snapshots.items() if k in current}
+    history={k:v for k,v in history.items() if k in current and v}
+    CHANGELOG.write_text(json.dumps({'schema_version':2,'snapshots':snapshots,'history':history},indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    for src,path in BUILD_SOURCES:
+        if not path.exists(): continue
+        rows=json.loads(path.read_text(encoding='utf-8'))
+        touched=False
+        for b in rows:
+            d=stamped.get(f"{src}:{b.get('id')}")
+            if d and b.get('updated')!=d: b['updated']=d; touched=True
+        if touched: path.write_text(json.dumps(rows,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    print(f'Build changelogs: {changed} build(s) changed; tracking {len(current)}')
 
 def main():
-    update_build_changelogs()
-    builds=json.loads(BUILDS.read_text(encoding='utf-8'))
-    if ROAMING.exists():
-        builds += json.loads(ROAMING.read_text(encoding='utf-8'))
-    if GUILDIES.exists():
-        builds += json.loads(GUILDIES.read_text(encoding='utf-8'))
+    builds=[]
+    for src,path in BUILD_SOURCES:
+        if path.exists():
+            for row in json.loads(path.read_text(encoding='utf-8')):
+                builds.append({**row,'_key':f"{src}:{row.get('id')}"})
     try: old=json.loads(OUT.read_text(encoding='utf-8'))
     except Exception: old={}
     result={}; failures=[]; dbcache={}; mech_debug={}
     for b in builds:
-        bid=b.get('id'); url=b.get('gw2skills','')
-        if not bid or 'gw2skills.net' not in url.lower():continue
+        bid=b['_key']; url=b.get('gw2skills','')
+        if not b.get('id') or 'gw2skills.net' not in url.lower():continue
         try:
             doc=fetch(url); preload,dbid=extract_preload(doc)
             code=as_build_code((preload or {}).get('chatlink','')) or extract_code(doc)
             if not code: raise RuntimeError(f'no valid build-template payload found in {len(doc)} bytes')
             entry={'chat_code':code,'source':url}
+            try: entry['overview']=build_overview(code)
+            except Exception as e:
+                print(f'WARN {bid}: could not resolve trait/skill names ({e})')
+                if (old.get(bid) or {}).get('overview'): entry['overview']=old[bid]['overview']
             if preload and dbid:
                 if dbid not in dbcache: dbcache[dbid]=json.loads(fetch_url(f'https://en.gw2skills.net/ajax/db/en.{dbid}.json','application/json'))
                 eq=equipment_from(preload,dbcache[dbid],b.get('profession',''))
@@ -682,6 +772,7 @@ def main():
         if entry.get('equipment'): entry['equipment']=enrich_equipment(entry['equipment'],item_meta)
     
     sync_class_icons()
+    update_build_changelogs(result)
     OUT.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     MECH_DEBUG.write_text(json.dumps(mech_debug,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(f'Mechanic debug snapshot: {MECH_DEBUG.relative_to(ROOT)} ({len(mech_debug)} build(s))')

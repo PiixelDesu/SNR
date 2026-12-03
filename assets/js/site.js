@@ -1,5 +1,5 @@
 
-const GuildBuildPortal={
+const SNR={
  async json(path){
    const r=await fetch(new URL(path, document.baseURI));
    if(!r.ok) throw new Error(`${path} returned HTTP ${r.status}`);
@@ -32,9 +32,9 @@ document.querySelectorAll("#year").forEach(x=>x.textContent=new Date().getFullYe
  const matrix=document.querySelector("#build-matrix");
  try{
    const [professions,builds,icons]=await Promise.all([
-     GuildBuildPortal.json("data/professions.json"),
-     GuildBuildPortal.json(buildData),
-     GuildBuildPortal.gw2Icons()
+     SNR.json("data/professions.json"),
+     SNR.json(buildData),
+     SNR.gw2Icons()
    ]);
 
    const recentlyUpdated=(value)=>{
@@ -46,8 +46,8 @@ document.querySelectorAll("#year").forEach(x=>x.textContent=new Date().getFullYe
    };
    const cards=(list)=>list.map(b=>`
      <a class="matrix-build-item${recentlyUpdated(b.updated)?" is-recently-updated":""}"${recentlyUpdated(b.updated)?' title="Updated within the last 30 days"':""} href="build/?id=${encodeURIComponent(b.id)}&source=${buildSource}">
-       ${GuildBuildPortal.iconForBuild(b,icons)?`<img class="spec-icon" src="${GuildBuildPortal.esc(GuildBuildPortal.iconForBuild(b,icons))}" alt="" loading="lazy">`:`<span class="spec-icon spec-icon-placeholder" aria-hidden="true"></span>`}
-       <span class="build-label"><strong>${GuildBuildPortal.esc(b.name)}</strong><small>${GuildBuildPortal.esc(b.specialization||"")}</small></span>
+       ${SNR.iconForBuild(b,icons)?`<img class="spec-icon" src="${SNR.esc(SNR.iconForBuild(b,icons))}" alt="" loading="lazy">`:`<span class="spec-icon spec-icon-placeholder" aria-hidden="true"></span>`}
+       <span class="build-label"><strong>${SNR.esc(b.name)}</strong><small>${SNR.esc(b.specialization||"")}</small></span>
      </a>`).join("");
 
    // Shared with /squad/: each support build can occupy more than one role.
@@ -71,30 +71,34 @@ document.querySelectorAll("#year").forEach(x=>x.textContent=new Date().getFullYe
      return `<div class="matrix-cell matrix-list roaming-cell roaming-count-${list.length}">${cards(list)}</div>`;
    };
 
+   const paint=()=>matrix.querySelectorAll("[data-color]").forEach(el=>el.style.setProperty("--profession",el.dataset.color));
    matrix.innerHTML=isRoaming?`
      <div class="matrix-head profession-col">Profession</div>
-     <div class="matrix-head">${isGuildies?"Guildies Builds":"Roaming Builds"}</div>
+     <div class="matrix-head">${isGuildies?"Guildies builds":"Roaming builds"}</div>
      ${professions.map(p=>`
-       <div class="matrix-profession" style="--profession:${p.color}">
-         <div class="profession-glyph">${icons.professions[p.id]?`<img src="${GuildBuildPortal.esc(icons.professions[p.id])}" alt="" loading="lazy">`:GuildBuildPortal.esc(p.glyph)}</div><strong>${GuildBuildPortal.esc(p.name)}</strong>
+       <div class="matrix-profession" data-color="${SNR.esc(p.color)}">
+         <div class="profession-glyph">${icons.professions[p.id]?`<img src="${SNR.esc(icons.professions[p.id])}" alt="" loading="lazy">`:SNR.esc(p.glyph)}</div><strong>${SNR.esc(p.name)}</strong>
        </div>
        ${roamingCell(p)}
      `).join("")}`:`
      <div class="matrix-head profession-col">Profession</div>
      <div class="matrix-head">Damage</div>
-     <div class="matrix-head">First Support (Stability)</div>\n     <div class="matrix-head">Second Support (Heal/Cleans)</div>\n     <div class="matrix-head">Third Support (Boons/Utility)</div>
+     <div class="matrix-head">First Support (Stability)</div>
+     <div class="matrix-head">Second Support (Heal/Cleanse)</div>
+     <div class="matrix-head">Third Support (Boons/Utility)</div>
      ${professions.map(p=>`
-       <div class="matrix-profession" style="--profession:${p.color}">
-         <div class="profession-glyph">${icons.professions[p.id]?`<img src="${GuildBuildPortal.esc(icons.professions[p.id])}" alt="" loading="lazy">`:GuildBuildPortal.esc(p.glyph)}</div><strong>${GuildBuildPortal.esc(p.name)}</strong>
+       <div class="matrix-profession" data-color="${SNR.esc(p.color)}">
+         <div class="profession-glyph">${icons.professions[p.id]?`<img src="${SNR.esc(icons.professions[p.id])}" alt="" loading="lazy">`:SNR.esc(p.glyph)}</div><strong>${SNR.esc(p.name)}</strong>
        </div>
        ${cell(p,"damage")}${cell(p,"first")}${cell(p,"second")}${cell(p,"third")}
      `).join("")}`;
+   paint();
  }catch(err){
    console.error(err);
    matrix.innerHTML=`<div class="data-error">
      <strong>Build data could not be loaded.</strong>
-     <span>${GuildBuildPortal.esc(err.message)}</span>
-     <small>Make sure the entire data folder was uploaded to GitHub Pages.</small>
+     <span>${SNR.esc(err.message)}</span>
+     <small>Try reloading the page.</small>
    </div>`;
  }
 })();
