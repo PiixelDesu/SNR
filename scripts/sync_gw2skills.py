@@ -13,6 +13,7 @@ ITEM_CACHE=ROOT/'data'/'gw2-item-cache.json'
 ITEM_ASSETS=ROOT/'assets'/'gw2'/'items'
 CLASS_ASSETS=ROOT/'assets'/'gw2'/'classes'
 CLASS_ICONS=ROOT/'data'/'gw2-class-icons.json'
+WEAPON_ASSETS=ROOT/'assets'/'gw2'/'weapons'
 WEAPON_ICONS=ROOT/'data'/'gw2-weapon-icons.json'
 MECH_DEBUG=ROOT/'data'/'gw2-mechanics-debug.json'
 GW2SYNC_AGENT='SNR-Builds/3.0 (+https://github.com/PiixelDesu/SNR)'
@@ -73,10 +74,23 @@ WEAPON_WIKI_IMAGES={
 }
 
 def sync_weapon_icons():
-    """Write direct links to the Basic weapon images used on the Guild Wars 2 Wiki."""
-    icons={kind:f'https://wiki.guildwars2.com/images/{image}' for kind,image in WEAPON_WIKI_IMAGES.items()}
+    """Cache the Basic weapon images from the Guild Wars 2 Wiki locally."""
+    WEAPON_ASSETS.mkdir(parents=True,exist_ok=True)
+    icons={}
+    for kind,image in WEAPON_WIKI_IMAGES.items():
+        target=WEAPON_ASSETS/f'{kind}.png'
+        if not target.exists():
+            url=f'https://wiki.guildwars2.com/images/{image}'
+            req=urllib.request.Request(url,headers={'User-Agent':GW2SYNC_AGENT,'Accept':'image/png'})
+            with urllib.request.urlopen(req,timeout=30) as response:
+                content_type=response.headers.get('Content-Type','').split(';',1)[0].strip().lower()
+                content=response.read()
+            if content_type!='image/png' or not content.startswith(b'\x89PNG\r\n\x1a\n'):
+                raise ValueError(f'Invalid weapon icon response for {kind}: {content_type or "unknown content type"}')
+            target.write_bytes(content)
+        icons[kind]=target.relative_to(ROOT).as_posix()
     WEAPON_ICONS.write_text(json.dumps(dict(sorted(icons.items())),indent=2)+'\n',encoding='utf-8')
-    print(f'Weapon icons: {len(icons)} Wiki images configured')
+    print(f'Weapon icons: {len(icons)} cached locally in assets/gw2/weapons')
 
 
 def load_item_cache():
